@@ -1,0 +1,94 @@
+---
+title: "Stat 184 Quarto Demo"
+author: "Jason Kaufmann"
+format:
+  html: default
+editor: visual
+---
+
+```{r Front Matter}
+#| message: false
+rm(list = ls())
+
+# Required Packages
+library(tidyverse)
+
+# Data Intake
+data("diamonds", package = "ggplot2")
+```
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+![Partial screenshot of my RStudio Window](Screenshot.png){fig-alt="Partial screenshot of my RStudio Window"}
+
+When you click the Render button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+# Level 1 Heading (one hashtag)
+
+**This is in bold text.** *This is in italics.*
+
+## Level 2 Heading
+
+### Level 3 Heading
+
+### A second 3 Heading
+
+## Another Level 2
+
+-   an item
+-   yet another item
+-   a final item
+
+1.  First Item
+2.  Third item
+3.  Second item
+4.  Fourth item
+
+## Yet Another Level 2: Math
+
+Here's an equation, $f(x) = \frac{12}{13}x-3$, that specifies a linear relationship inline as I wrote this sentence!
+
+$$\int \cos x dx = \sin x + C$$
+
+## An Embedded Image with Alt Text
+
+![](Screenshot.png)
+
+## Inline Code
+
+The `diamonds` data has `r format(nrow(diamonds), big.mark = ",")` rows representing the price and characteristics of individual diamonds
+
+## Code Chunks
+
+```{r}
+#| label: fig_priceDensity
+#| fig-cap: "Density of Diamond Prices"
+#| fig-width: 5
+#| fig-alt: "I'll use the ASU Website Later for This"
+# Make a histogram of diamond price
+
+ggplot(
+  data = diamonds,
+  mapping = aes(x = price)
+  ) + 
+    geom_density() + 
+    theme_bw()
+
+```
